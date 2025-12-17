@@ -1,0 +1,801 @@
+[gd_scene load_steps=5 format=3 uid="uid://djcn7p7b4q8l3"]
+
+[ext_resource type="PackedScene" uid="uid://chjjx1pll7oqk" path="res://scenes/screens/screen.tscn" id="1_41esj"]
+[ext_resource type="Script" path="res://scenes/screens/wiki_screen/wiki_screen.gd" id="2_mg77d"]
+[ext_resource type="PackedScene" uid="uid://dj5b05s4ogxgv" path="res://scenes/screens/utils/ui/strip_background_label.tscn" id="3_k02hc"]
+[ext_resource type="FontFile" uid="uid://dkp1d7bjl6rsi" path="res://assets/dyer_artsand_crafts_mono_space_numbers_and_inifinity.ttf" id="6_yfa8c"]
+
+[node name="WikiScreen" instance=ExtResource("1_41esj")]
+clip_contents = true
+script = ExtResource("2_mg77d")
+strip_background_label = ExtResource("3_k02hc")
+trigger_update_tutorials_list = false
+
+[node name="LowerButtons" type="HBoxContainer" parent="." index="0"]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="LowerPadding" type="MarginContainer" parent="." index="1"]
+layout_mode = 2
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LowerPadding" index="0"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ScrollContainer" type="ScrollContainer" parent="LowerPadding/VBoxContainer" index="0"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LowerPadding/VBoxContainer/ScrollContainer" index="0"]
+unique_name_in_owner = true
+z_as_relative = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PaddingUp" type="MarginContainer" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="0"]
+layout_mode = 2
+theme_override_constants/margin_top = 12
+
+[node name="StripBackgroundLabel" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="1" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 156)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Game Mode
+Infinite"
+font_size = 60
+
+[node name="@Control@48380" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="2" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Match pairs of cards to score points"
+font_size = 48
+
+[node name="@Control@48381" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="3" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "New cards will reappear after pair matches"
+font_size = 48
+
+[node name="@Control@48382" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="4" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Make combos to score extra points"
+font_size = 48
+
+[node name="@Control@48383" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="5" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "There are special cards"
+font_size = 48
+
+[node name="@Control@48384" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="6" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 156)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Game Mode
+Classic"
+font_size = 60
+
+[node name="@Control@48385" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="7" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Match all pairs of cards to win"
+font_size = 48
+
+[node name="@Control@48386" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="8" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "No combo or special cards"
+font_size = 48
+
+[node name="@Control@48387" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="9" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 156)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Challenge
+Remember it all"
+font_size = 60
+
+[node name="@Control@48388" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="10" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "All pairs are shown at the start"
+font_size = 48
+
+[node name="@Control@48389" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="11" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "You have few moves, sometimes, only one"
+font_size = 48
+
+[node name="@Control@48390" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="12" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Match them all to win"
+font_size = 48
+
+[node name="@Control@48391" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="13" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 156)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Challenge
+Classic Rush"
+font_size = 60
+
+[node name="@Control@48392" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="14" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Time is limited"
+font_size = 48
+
+[node name="@Control@48393" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="15" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Match all pairs before time is up to win"
+font_size = 48
+
+[node name="@Control@48394" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="16" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 156)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Challenge
+Every Move Counts"
+font_size = 60
+
+[node name="@Control@48395" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="17" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Infinite time"
+font_size = 48
+
+[node name="@Control@48396" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="18" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Limited amount of moves"
+font_size = 48
+
+[node name="@Control@48397" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="19" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Reduce the score to zero to win"
+font_size = 48
+
+[node name="@Control@48398" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="20" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Tip: use of combos to make more points"
+font_size = 48
+
+[node name="@Control@48399" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="21" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 156)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Challenge
+Shuffle Caos"
+font_size = 60
+
+[node name="@Control@48400" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="22" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Cards are shuffled periodically"
+font_size = 48
+
+[node name="@Control@48401" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="23" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Reduce the score to zero to win"
+font_size = 48
+
+[node name="@Control@48402" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="24" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 150)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Tip: match them as soon as you find the pair, before they are shuffled again"
+font_size = 48
+
+[node name="@Control@48403" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="25" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 156)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Challenge
+Booby Trap Field"
+font_size = 60
+
+[node name="@Control@48404" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="26" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Lots of trap cards are on the game"
+font_size = 48
+
+[node name="@Control@48405" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="27" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Reduce the score to zero to win"
+font_size = 48
+
+[node name="@Control@48406" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="28" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Tip: if you don't know the card, it might be a trap"
+font_size = 48
+
+[node name="@Control@48407" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="29" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 156)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Challenge
+Ultimate Match"
+font_size = 60
+
+[node name="@Control@48408" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="30" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Balanced match with limited moves and time"
+font_size = 48
+
+[node name="@Control@48409" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="31" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Reduce the score to zero to win"
+font_size = 48
+
+[node name="@Control@48410" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="32" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 156)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Combo
+Evens or Odds"
+font_size = 60
+
+[node name="@Control@48411" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="33" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 150)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Match consecutive even or odd pairs for extra points"
+font_size = 48
+
+[node name="@Control@48412" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="34" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 156)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Combo
+Same Suit"
+font_size = 60
+
+[node name="@Control@48413" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="35" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 150)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Match consecutive pairs of the same suit for extra points"
+font_size = 48
+
+[node name="@Control@48414" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="36" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 156)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Combo
+Sum Ten"
+font_size = 60
+
+[node name="@Control@48415" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="37" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 150)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Match numerical pairs that add up to more than ten for extra points"
+font_size = 48
+
+[node name="@Control@48416" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="38" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 156)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Combo
+Number Sequence"
+font_size = 60
+
+[node name="@Control@48417" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="39" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 150)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Match consecutive pairs with sequential numbers to earn extra points"
+font_size = 48
+
+[node name="@Control@48418" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="40" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 156)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Combo
+Royal Family Members"
+font_size = 60
+
+[node name="@Control@48419" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="41" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 201)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Match consecutive pairs with different members of the royal family to earn extra points"
+font_size = 48
+
+[node name="@Control@48420" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="42" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 156)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Combo
+Same Face Pairs"
+font_size = 60
+
+[node name="@Control@48421" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="43" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 150)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Match consecutive pairs with the same face to earn extra points"
+font_size = 48
+
+[node name="@Control@48422" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="44" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 156)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Combo
+Multiple Matches"
+font_size = 60
+
+[node name="@Control@48423" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="45" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Match pairs consecutively for extra points"
+font_size = 48
+
+[node name="@Control@48424" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="46" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 90)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Double Pair"
+font_size = 60
+
+[node name="@Control@48425" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="47" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 150)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Matching a pair doubles points scored for a limited time"
+font_size = 48
+
+[node name="@Control@48426" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="48" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 90)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Eyes Pair"
+font_size = 60
+
+[node name="@Control@48427" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="49" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 150)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Matching a pair reveals all cards for a few seconds"
+font_size = 48
+
+[node name="@Control@48428" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="50" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 90)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Odds Pair"
+font_size = 60
+
+[node name="@Control@48429" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="51" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 150)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Matching a pair marks the backs of all odd-numbered cards"
+font_size = 48
+
+[node name="@Control@48430" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="52" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 90)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Evens Pair"
+font_size = 60
+
+[node name="@Control@48431" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="53" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 150)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Matching a pair marks the backs of all even-numbered cards"
+font_size = 48
+
+[node name="@Control@48432" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="54" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 90)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Time Pair"
+font_size = 60
+
+[node name="@Control@48433" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="55" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "When flipped, the clock starts"
+font_size = 48
+
+[node name="@Control@48434" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="56" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "If not matched in time, it will disappear"
+font_size = 48
+
+[node name="@Control@48435" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="57" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Match a pair earn extra points"
+font_size = 48
+
+[node name="@Control@48436" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="58" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 90)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Joker Card"
+font_size = 60
+
+[node name="@Control@48437" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="59" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "The joker matches with any card"
+font_size = 48
+
+[node name="@Control@48438" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="60" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 90)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Random Pair"
+font_size = 60
+
+[node name="@Control@48439" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="61" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "When matched, they will randomize its face"
+font_size = 48
+
+[node name="@Control@48440" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="62" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 90)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Shuffle Card"
+font_size = 60
+
+[node name="@Control@48441" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="63" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "When flipped, they will shuffle all cards"
+font_size = 48
+
+[node name="@Control@48442" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="64" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "After shuffling all cards, it disappears"
+font_size = 48
+
+[node name="@Control@48443" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="65" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 90)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Bomb Pair"
+font_size = 60
+
+[node name="@Control@48444" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="66" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Match it before it explodes"
+font_size = 48
+
+[node name="@Control@48445" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="67" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Exploding reduce scored points"
+font_size = 48
+
+[node name="@Control@48446" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="68" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "After exploding, it disappears"
+font_size = 48
+
+[node name="@Control@48447" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="69" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Match a pair earn extra points"
+font_size = 48
+
+[node name="@Control@48448" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="70" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 90)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Lock Pair"
+font_size = 60
+
+[node name="@Control@48449" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="71" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "When flipped, some cards will be locked"
+font_size = 48
+
+[node name="@Control@48450" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="72" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "To unlock, match the lock pair"
+font_size = 48
+
+[node name="@Control@48451" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="73" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 90)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+h_padding_with_autowrap = 24
+v_padding_with_autowrap = 24
+line_space = 6
+text = "Thief Pair"
+font_size = 60
+
+[node name="@Control@48452" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="74" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "When flipped, it steals all revealed pairs"
+font_size = 48
+
+[node name="@Control@48453" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="75" instance=ExtResource("3_k02hc")]
+custom_minimum_size = Vector2(1116, 99)
+layout_mode = 2
+alllow_auto_custom_minimum_size = false
+auto_wrap = true
+background_color = 0
+text = "Match it to send the thief to jail"
+font_size = 48
+
+[node name="PaddingDn" type="MarginContainer" parent="LowerPadding/VBoxContainer/ScrollContainer/VBoxContainer" index="76"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_bottom = 12
+
+[node name="Back" type="Button" parent="LowerPadding/VBoxContainer" index="1"]
+z_index = 1
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("6_yfa8c")
+theme_override_font_sizes/font_size = 96
+text = "Back"
+icon_alignment = 1
+
+[connection signal="configuration_updated" from="." to="." method="_on_configuration_updated"]
+[connection signal="pressed" from="LowerPadding/VBoxContainer/Back" to="." method="_on_back_pressed"]

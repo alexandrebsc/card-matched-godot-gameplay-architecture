@@ -1,0 +1,395 @@
+[gd_scene load_steps=17 format=3 uid="uid://brioc5kp7gv7b"]
+
+[ext_resource type="PackedScene" uid="uid://chjjx1pll7oqk" path="res://scenes/screens/screen.tscn" id="1_fe8sg"]
+[ext_resource type="Script" path="res://scenes/screens/gameplay_screen/gameplay_screen.gd" id="2_pq43c"]
+[ext_resource type="PackedScene" uid="uid://bfhjlesmnwcit" path="res://scenes/screens/gameplay_screen/utils/cards/card.tscn" id="3_tge0x"]
+[ext_resource type="PackedScene" uid="uid://bsufudng1gxn8" path="res://scenes/screens/gameplay_screen/utils/boards/board.tscn" id="4_k6uoq"]
+[ext_resource type="PackedScene" uid="uid://bgk56cl0m7ffu" path="res://scenes/screens/gameplay_screen/utils/gui/upper_gui.tscn" id="5_d70y2"]
+[ext_resource type="PackedScene" uid="uid://c1a1eoug2h8ch" path="res://scenes/screens/gameplay_screen/utils/gui/lower_gui.tscn" id="6_colqx"]
+[ext_resource type="Script" path="res://scenes/screens/gameplay_screen/utils/gameplay_cards_animations.gd" id="7_aude2"]
+[ext_resource type="PackedScene" uid="uid://cp6knfjdemltr" path="res://scenes/screens/gameplay_screen/utils/pause/pause_buttons.tscn" id="7_kpkog"]
+[ext_resource type="PackedScene" uid="uid://bl3qjd7hm6c37" path="res://scenes/screens/utils/card_sprite.tscn" id="8_0mn4c"]
+[ext_resource type="Script" path="res://scenes/screens/gameplay_screen/utils/count_down.gd" id="10_j38ie"]
+[ext_resource type="FontFile" uid="uid://dkp1d7bjl6rsi" path="res://assets/dyer_artsand_crafts_mono_space_numbers_and_inifinity.ttf" id="12_g8mi6"]
+[ext_resource type="PackedScene" uid="uid://dj5b05s4ogxgv" path="res://scenes/screens/utils/ui/strip_background_label.tscn" id="12_i620c"]
+[ext_resource type="AudioStream" uid="uid://2n0101jik88h" path="res://assets/audio/count_down.wav" id="13_hnqpi"]
+
+[sub_resource type="Animation" id="Animation_cnn4t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CountDownText:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [""]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CountDownText:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CountDownText:font_size")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [128]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CountDownText:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CountDownAudioPlayer:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("%CountDownText:background_color")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+
+[sub_resource type="Animation" id="Animation_p8kqi"]
+resource_name = "count_down"
+length = 3.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CountDownText:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.33, 0.66, 0.99, 1.33, 1.66, 1.99, 2.33, 2.66, 2.99),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": ["3", "3 .", "3 . .", "3 . . 2", "3 . . 2 .", "3 . . 2 . .", "3 . . 2 . . 1", "3 . . 2 . . 1 .", "3 . . 2 . . 1 . .", "Go!"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CountDownText:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.46667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CountDownText:font_size")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2.99, 3, 3.5),
+"transitions": PackedFloat32Array(1, 1, 4, 1),
+"update": 0,
+"values": [128, 1, 256, 1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CountDownText:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(3, 3.5),
+"transitions": PackedFloat32Array(1, 4),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = false
+tracks/4/path = NodePath("CountDownAudioPlayer:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("%CountDownText:background_color")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yjtbq"]
+_data = {
+"RESET": SubResource("Animation_cnn4t"),
+"count_down": SubResource("Animation_p8kqi")
+}
+
+[node name="GameplayScreen" instance=ExtResource("1_fe8sg")]
+process_thread_group = 1
+process_thread_group_order = 0
+process_thread_messages = 0
+script = ExtResource("2_pq43c")
+card_scene = ExtResource("3_tge0x")
+board_number_of_cards = 24
+game_duration_in_seconds = 600.0
+time_for_flipped_cards_to_turn_down_by_itself = 1.0
+max_moves = -1
+challenge_config_dict = {}
+score_goal = -1
+metadata/_edit_horizontal_guides_ = [150.0, 1131.0]
+
+[node name="Control" type="Control" parent="." index="0"]
+layout_mode = 2
+
+[node name="ChallengeTitle" type="VBoxContainer" parent="Control" index="0"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.2
+anchor_right = 1.0
+anchor_bottom = 0.2
+theme_override_constants/separation = 12
+
+[node name="ChallengeTitleUpper" parent="Control/ChallengeTitle" index="0" instance=ExtResource("12_i620c")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 104)
+layout_mode = 2
+size_flags_vertical = 0
+background_color = 0
+text = "Novice"
+font_size = 96
+metadata/_edit_use_anchors_ = true
+
+[node name="ChallengeTitleLower" parent="Control/ChallengeTitle" index="1" instance=ExtResource("12_i620c")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+background_color = 0
+text = "Classic Rush"
+metadata/_edit_use_anchors_ = true
+
+[node name="LowerButtonsMarginContainer" type="MarginContainer" parent="Control" index="1"]
+visible = false
+z_index = 2
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -212.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_bottom = 12
+
+[node name="LowerButtons" type="HBoxContainer" parent="Control/LowerButtonsMarginContainer" index="0"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="BackButton" type="Button" parent="Control/LowerButtonsMarginContainer/LowerButtons" index="0"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("12_g8mi6")
+theme_override_font_sizes/font_size = 96
+text = "Back"
+icon_alignment = 1
+
+[node name="AgainButton" type="Button" parent="Control/LowerButtonsMarginContainer/LowerButtons" index="1"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("12_g8mi6")
+theme_override_font_sizes/font_size = 96
+text = "Again"
+icon_alignment = 1
+
+[node name="NextButton" type="Button" parent="Control/LowerButtonsMarginContainer/LowerButtons" index="2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("12_g8mi6")
+theme_override_font_sizes/font_size = 96
+text = "Next"
+icon_alignment = 1
+
+[node name="BoardContainer" type="CenterContainer" parent="Control" index="2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Board" parent="Control/BoardContainer" index="0" instance=ExtResource("4_k6uoq")]
+unique_name_in_owner = true
+
+[node name="FlippedCardsTimers" type="Node" parent="Control/BoardContainer" index="1"]
+unique_name_in_owner = true
+
+[node name="PauseButtons" parent="Control" index="3" instance=ExtResource("7_kpkog")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="UpperGUIContainer" type="MarginContainer" parent="Control" index="4"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 96.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_bottom = 32
+
+[node name="UpperGUI" parent="Control/UpperGUIContainer" index="0" instance=ExtResource("5_d70y2")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="LowerGUIContainer" type="MarginContainer" parent="Control" index="5"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -102.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_bottom = 38
+
+[node name="LowerGUI" parent="Control/LowerGUIContainer" index="0" instance=ExtResource("6_colqx")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="GameplayCardsAnimations" type="Node" parent="." index="1"]
+unique_name_in_owner = true
+script = ExtResource("7_aude2")
+card_sprite_scene = ExtResource("8_0mn4c")
+
+[node name="LowerGuiTop" type="Marker2D" parent="GameplayCardsAnimations" index="0"]
+unique_name_in_owner = true
+position = Vector2(145, 1130)
+
+[node name="CountDown" type="Node" parent="." index="2"]
+script = ExtResource("10_j38ie")
+
+[node name="StripExpand" parent="CountDown" index="0" instance=ExtResource("12_i620c")]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 136)
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -68.0
+offset_right = 0.0
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+background_color = 0
+text = ""
+font_size = 128
+
+[node name="CountDownText" parent="CountDown" index="1" instance=ExtResource("12_i620c")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 136)
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -68.0
+offset_right = 0.0
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+background_color = 2
+text = ""
+font_size = 128
+
+[node name="CountDownAnimation" type="AnimationPlayer" parent="CountDown" index="2"]
+unique_name_in_owner = true
+libraries = {
+"": SubResource("AnimationLibrary_yjtbq")
+}
+
+[node name="CountDownAudioPlayer" type="AudioStreamPlayer" parent="CountDown" index="3"]
+unique_name_in_owner = true
+stream = ExtResource("13_hnqpi")
+
+[node name="CompletedAudio" type="AudioStreamPlayer" parent="." index="3"]
+unique_name_in_owner = true
+
+[connection signal="pause" from="." to="." method="_on_pause"]
+[connection signal="pause" from="." to="Control/UpperGUIContainer/UpperGUI" method="_on_gameplay_screen_pause"]
+[connection signal="pause" from="." to="Control/LowerGUIContainer/LowerGUI" method="_on_gameplay_screen_pause"]
+[connection signal="pause" from="." to="CountDown" method="_on_gameplay_screen_pause"]
+[connection signal="resume" from="." to="." method="_on_resume"]
+[connection signal="resume" from="." to="Control/UpperGUIContainer/UpperGUI" method="_on_gameplay_screen_resume"]
+[connection signal="resume" from="." to="Control/LowerGUIContainer/LowerGUI" method="_on_gameplay_screen_resume"]
+[connection signal="resume" from="." to="CountDown" method="_on_gameplay_screen_resume"]
+[connection signal="pressed" from="Control/LowerButtonsMarginContainer/LowerButtons/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="Control/LowerButtonsMarginContainer/LowerButtons/AgainButton" to="." method="_on_again_button_pressed"]
+[connection signal="pressed" from="Control/LowerButtonsMarginContainer/LowerButtons/NextButton" to="." method="_on_next_button_pressed"]
+[connection signal="quit" from="Control/PauseButtons" to="." method="_on_pause_buttons_quit"]
+[connection signal="resume" from="Control/PauseButtons" to="." method="_on_pause_buttons_resume"]
+[connection signal="retry" from="Control/PauseButtons" to="." method="_on_pause_buttons_retry"]
+[connection signal="game_timer_timeout" from="Control/UpperGUIContainer/UpperGUI" to="." method="_on_game_timer_timeout"]
+[connection signal="pause_button_pressed" from="Control/UpperGUIContainer/UpperGUI" to="." method="_on_upper_gui_pause_button_pressed"]
+[connection signal="no_moves_left" from="Control/LowerGUIContainer/LowerGUI" to="." method="_on_lower_gui_no_moves_left"]

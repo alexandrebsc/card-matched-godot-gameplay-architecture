@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://cp71dliy3apir"]
+
+[ext_resource type="PackedScene" uid="uid://dtjdnfmhq6k4w" path="res://scenes/screens/utils/background/background.tscn" id="1_1pta8"]
+[ext_resource type="Script" path="res://scenes/main/main.gd" id="1_jo2x8"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_jo2x8")
+
+[node name="BackgroundContainer" type="CenterContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" parent="BackgroundContainer" instance=ExtResource("1_1pta8")]
+layout_mode = 2

@@ -1,0 +1,93 @@
+[gd_scene load_steps=7 format=3 uid="uid://cdr0k6u5j1oa7"]
+
+[ext_resource type="PackedScene" uid="uid://brioc5kp7gv7b" path="res://scenes/screens/gameplay_screen/gameplay_screen.tscn" id="1_6lbo7"]
+[ext_resource type="Script" path="res://scenes/screens/gameplay_screen/infinite/infinite_gameplay_screen.gd" id="2_u8inh"]
+[ext_resource type="Script" path="res://scenes/screens/gameplay_screen/infinite/utils/combo_animations.gd" id="3_fi5al"]
+[ext_resource type="PackedScene" uid="uid://clwdqy0hpwjnu" path="res://scenes/screens/gameplay_screen/infinite/utils/combo_label.tscn" id="4_33421"]
+[ext_resource type="AudioStream" uid="uid://c0yw8gjiol3hu" path="res://assets/audio/wick_burning.wav" id="5_6meru"]
+[ext_resource type="AudioStream" uid="uid://0gmg8s2jnleo" path="res://assets/audio/timer.wav" id="6_yjyhd"]
+
+[node name="InfiniteGameplayScreen" instance=ExtResource("1_6lbo7")]
+script = ExtResource("2_u8inh")
+
+[node name="PauseButtons" parent="Control" index="3"]
+z_index = 4
+
+[node name="EffetcsAnimationsContainer" type="CenterContainer" parent="." index="3"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ComboAnimations" type="CenterContainer" parent="." index="4"]
+unique_name_in_owner = true
+z_index = 2
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("3_fi5al")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ComboAnimations" index="0"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="MultipleMatches" parent="ComboAnimations/VBoxContainer" index="0" instance=ExtResource("4_33421")]
+unique_name_in_owner = true
+layout_mode = 2
+font_size = 20
+label_text = "Multiple Matches"
+
+[node name="SameFace" parent="ComboAnimations/VBoxContainer" index="1" instance=ExtResource("4_33421")]
+unique_name_in_owner = true
+layout_mode = 2
+font_size = 20
+label_text = "Same Face"
+
+[node name="RoyalFamily" parent="ComboAnimations/VBoxContainer" index="2" instance=ExtResource("4_33421")]
+unique_name_in_owner = true
+layout_mode = 2
+font_size = 20
+label_text = "Royal Family"
+
+[node name="NumberSequence" parent="ComboAnimations/VBoxContainer" index="3" instance=ExtResource("4_33421")]
+unique_name_in_owner = true
+layout_mode = 2
+font_size = 20
+label_text = "Number Sequence"
+
+[node name="SumTen" parent="ComboAnimations/VBoxContainer" index="4" instance=ExtResource("4_33421")]
+unique_name_in_owner = true
+layout_mode = 2
+font_size = 20
+label_text = "Sum Ten"
+
+[node name="Suits" parent="ComboAnimations/VBoxContainer" index="5" instance=ExtResource("4_33421")]
+unique_name_in_owner = true
+layout_mode = 2
+font_size = 20
+label_text = "Suits Sequence"
+
+[node name="Odds" parent="ComboAnimations/VBoxContainer" index="6" instance=ExtResource("4_33421")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+font_size = 20
+label_text = "Odds Sequence"
+
+[node name="Evens" parent="ComboAnimations/VBoxContainer" index="7" instance=ExtResource("4_33421")]
+unique_name_in_owner = true
+layout_mode = 2
+font_size = 20
+label_text = "Evens Sequence"
+
+[node name="Audio" type="Node" parent="." index="5"]
+
+[node name="EffectsAudio" type="AudioStreamPlayer" parent="Audio" index="0"]
+unique_name_in_owner = true
+
+[node name="WickBurningAudio" type="AudioStreamPlayer" parent="Audio" index="1"]
+unique_name_in_owner = true
+stream = ExtResource("5_6meru")
+
+[node name="TimeTickingAudio" type="AudioStreamPlayer" parent="Audio" index="2"]
+unique_name_in_owner = true
+stream = ExtResource("6_yjyhd")

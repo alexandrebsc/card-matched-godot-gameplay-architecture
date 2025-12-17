@@ -1,0 +1,41 @@
+[gd_scene load_steps=10 format=3 uid="uid://bl3qjd7hm6c37"]
+
+[ext_resource type="Script" path="res://scenes/screens/utils/card_sprite.gd" id="1_3mwwv"]
+[ext_resource type="Texture2D" uid="uid://d3kitrm45myae" path="res://assets/cards_sprite_sheet.png" id="2_ygm6q"]
+[ext_resource type="AudioStream" uid="uid://bgemr276yxdx7" path="res://assets/audio/to_gui_1.wav" id="3_j2x70"]
+[ext_resource type="AudioStream" uid="uid://cwfvgpgyfi4os" path="res://assets/audio/to_gui_2.wav" id="4_els5a"]
+[ext_resource type="AudioStream" uid="uid://dormgp0vrrb7u" path="res://assets/audio/to_gui_3.wav" id="5_wt4re"]
+[ext_resource type="AudioStream" uid="uid://2jjkh3quxga1" path="res://assets/audio/to_gui_4.wav" id="6_k81vn"]
+[ext_resource type="AudioStream" uid="uid://etin0eliy42o" path="res://assets/audio/to_gui_5.wav" id="7_53ncg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4efh1"]
+atlas = ExtResource("2_ygm6q")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_obwri"]
+streams_count = 5
+stream_0/stream = ExtResource("3_j2x70")
+stream_1/stream = ExtResource("4_els5a")
+stream_2/stream = ExtResource("5_wt4re")
+stream_3/stream = ExtResource("6_k81vn")
+stream_4/stream = ExtResource("7_53ncg")
+
+[node name="CardSprite" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_3mwwv")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(32, 32)
+
+[node name="Sprite2D" type="Sprite2D" parent="Marker2D"]
+unique_name_in_owner = true
+texture = SubResource("AtlasTexture_4efh1")
+hframes = 10
+vframes = 15
+
+[node name="PlacedAudio" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_obwri")
+
+[connection signal="configuration_updated" from="." to="." method="_on_configuration_updated"]

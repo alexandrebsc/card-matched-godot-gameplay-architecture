@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://biaquw4tkr58k"]
+
+[ext_resource type="PackedScene" uid="uid://bew4ygvjnhlve" path="res://scenes/screens/gameplay_screen/classic/classic_gameplay_screen.tscn" id="1_b2pji"]
+[ext_resource type="Script" path="res://scenes/screens/gameplay_screen/challenges/challenge_remember_it_all_gameplay_screen/challenge_remember_it_all_gameplay_screen.gd" id="2_ge8lj"]
+
+[node name="ChallengeRememberItAllGameplayScreen" instance=ExtResource("1_b2pji")]
+script = ExtResource("2_ge8lj")
+show_all_cards_duration_in_seconds = 10

@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://dlva50b2ifv05"]
+
+[ext_resource type="PackedScene" uid="uid://bew4ygvjnhlve" path="res://scenes/screens/gameplay_screen/classic/classic_gameplay_screen.tscn" id="1_v3530"]
+[ext_resource type="Script" path="res://scenes/screens/gameplay_screen/challenges/challenge_classic_rush_gameplay_screen/challenge_classic_rush_gameplay_screen.gd" id="2_t6yax"]
+
+[node name="ChallengeClassicRushGameplayScreen" instance=ExtResource("1_v3530")]
+script = ExtResource("2_t6yax")

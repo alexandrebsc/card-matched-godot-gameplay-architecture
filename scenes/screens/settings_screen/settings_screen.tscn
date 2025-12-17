@@ -1,0 +1,103 @@
+[gd_scene load_steps=8 format=3 uid="uid://cxq04bakxa2uk"]
+
+[ext_resource type="PackedScene" uid="uid://chjjx1pll7oqk" path="res://scenes/screens/screen.tscn" id="1_fblt4"]
+[ext_resource type="Script" path="res://scenes/screens/settings_screen/settings_screen.gd" id="2_enyij"]
+[ext_resource type="PackedScene" uid="uid://dj5b05s4ogxgv" path="res://scenes/screens/utils/ui/strip_background_label.tscn" id="2_p3t8o"]
+[ext_resource type="PackedScene" uid="uid://bmfxeiij6dhnd" path="res://scenes/screens/utils/ui/pop_up/pop_up.tscn" id="3_88t1g"]
+[ext_resource type="FontFile" uid="uid://dkp1d7bjl6rsi" path="res://assets/dyer_artsand_crafts_mono_space_numbers_and_inifinity.ttf" id="3_qu1q7"]
+[ext_resource type="PackedScene" uid="uid://rcx7vsbt5a04" path="res://scenes/screens/utils/ui/toggle_button.tscn" id="4_uw0dh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nusm2"]
+
+[node name="SettingsScreen" instance=ExtResource("1_fblt4")]
+script = ExtResource("2_enyij")
+
+[node name="MarginContainer" type="MarginContainer" parent="." index="0"]
+layout_mode = 2
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="SettingsTitle" parent="MarginContainer" index="0" instance=ExtResource("2_p3t8o")]
+custom_minimum_size = Vector2(0, 104)
+layout_mode = 2
+size_flags_vertical = 0
+alllow_auto_custom_minimum_size = true
+text = "Settings"
+font_size = 96
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" index="1"]
+layout_mode = 2
+alignment = 1
+
+[node name="Toggle" parent="MarginContainer/VBoxContainer" index="0" instance=ExtResource("2_p3t8o")]
+custom_minimum_size = Vector2(0, 104)
+layout_mode = 2
+alllow_auto_custom_minimum_size = true
+text = "Toggle"
+font_size = 96
+
+[node name="ToggleTutorials" parent="MarginContainer/VBoxContainer" index="1" instance=ExtResource("4_uw0dh")]
+layout_mode = 2
+text = "TutorialS"
+
+[node name="ToggleSounds" parent="MarginContainer/VBoxContainer" index="2" instance=ExtResource("4_uw0dh")]
+layout_mode = 2
+text = "Sounds"
+
+[node name="ToggleMusic" parent="MarginContainer/VBoxContainer" index="3" instance=ExtResource("4_uw0dh")]
+layout_mode = 2
+text = "Music"
+
+[node name="Padding" type="MarginContainer" parent="MarginContainer/VBoxContainer" index="4"]
+layout_mode = 2
+theme_override_constants/margin_bottom = 96
+
+[node name="Reset" parent="MarginContainer/VBoxContainer" index="5" instance=ExtResource("2_p3t8o")]
+custom_minimum_size = Vector2(0, 104)
+layout_mode = 2
+alllow_auto_custom_minimum_size = true
+text = "Reset"
+font_size = 96
+
+[node name="ResetTutorials" type="Button" parent="MarginContainer/VBoxContainer" index="6"]
+z_index = 1
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+theme_override_styles/focus = SubResource("StyleBoxEmpty_nusm2")
+text = "TutorialS"
+icon_alignment = 1
+
+[node name="BottomPadding" type="MarginContainer" parent="MarginContainer/VBoxContainer" index="7"]
+layout_mode = 2
+theme_override_constants/margin_bottom = 96
+
+[node name="LowerButtons" type="HBoxContainer" parent="MarginContainer" index="2"]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="BackButton" type="Button" parent="MarginContainer/LowerButtons" index="0"]
+z_index = 1
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_qu1q7")
+theme_override_font_sizes/font_size = 96
+text = "Back"
+icon_alignment = 1
+
+[node name="ResetTutorialsPopUp" parent="." index="1" instance=ExtResource("3_88t1g")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+title = "Settings"
+messages = PackedStringArray("Are you sure that you want to reset all tutorialS")
+mode = 0
+
+[connection signal="toggled" from="MarginContainer/VBoxContainer/ToggleTutorials" to="." method="_on_toggle_tutorials_toggled"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/ToggleSounds" to="." method="_on_toggle_sounds_toggled"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/ToggleMusic" to="." method="_on_toggle_music_toggled"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ResetTutorials" to="." method="_on_reset_tutorials_pressed"]
+[connection signal="pressed" from="MarginContainer/LowerButtons/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="no" from="ResetTutorialsPopUp" to="." method="_on_reset_tutorials_pop_up_no"]
+[connection signal="yes" from="ResetTutorialsPopUp" to="." method="_on_reset_tutorials_pop_up_yes"]

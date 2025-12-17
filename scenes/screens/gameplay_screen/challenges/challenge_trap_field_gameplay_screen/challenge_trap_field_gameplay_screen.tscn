@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://djtdkrj0di403"]
+
+[ext_resource type="PackedScene" uid="uid://cdr0k6u5j1oa7" path="res://scenes/screens/gameplay_screen/infinite/infinite_gameplay_screen.tscn" id="1_lhe05"]
+[ext_resource type="Script" path="res://scenes/screens/gameplay_screen/challenges/challenge_trap_field_gameplay_screen/challenge_trap_field_gameplay_screen.gd" id="2_0tos0"]
+
+[node name="ChallengeTrapFieldGameplayScreen" instance=ExtResource("1_lhe05")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_0tos0")
+time_for_flipped_cards_to_turn_down_by_itself = 1.0
+challenge_config_dict = {}
+score_goal = -1

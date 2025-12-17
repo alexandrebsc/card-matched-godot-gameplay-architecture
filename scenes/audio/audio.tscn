@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://bnobmqymalap4"]
+
+[ext_resource type="Script" path="res://scenes/audio/audio.gd" id="1_qa3ou"]
+[ext_resource type="AudioStream" uid="uid://4jlet8deyqp7" path="res://assets/audio/click_toggle.wav" id="2_jaw8u"]
+[ext_resource type="AudioStream" uid="uid://bcqw2jvx6atox" path="res://assets/song.wav" id="3_h085y"]
+
+[node name="Audio" type="Node"]
+script = ExtResource("1_qa3ou")
+
+[node name="SoundEffect" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("2_jaw8u")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("3_h085y")

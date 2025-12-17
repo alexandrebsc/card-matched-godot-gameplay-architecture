@@ -1,0 +1,148 @@
+[gd_scene load_steps=10 format=3 uid="uid://bgk56cl0m7ffu"]
+
+[ext_resource type="Script" path="res://scenes/screens/gameplay_screen/utils/gui/upper_gui.gd" id="1_5u2vo"]
+[ext_resource type="AudioStream" uid="uid://5b7mujl5xdpb" path="res://assets/audio/point_increase.wav" id="3_es7o5"]
+[ext_resource type="FontFile" uid="uid://dkp1d7bjl6rsi" path="res://assets/dyer_artsand_crafts_mono_space_numbers_and_inifinity.ttf" id="4_8qc4v"]
+[ext_resource type="AudioStream" uid="uid://dufosccys1j4o" path="res://assets/audio/point_decrease.wav" id="4_c6i1t"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_jpamh"]
+font = ExtResource("4_8qc4v")
+font_size = 96
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 24
+shadow_color = Color(0, 0, 0, 0.298039)
+
+[sub_resource type="LabelSettings" id="LabelSettings_68fg2"]
+font = ExtResource("4_8qc4v")
+font_size = 60
+font_color = Color(0.92, 0.269, 0.266, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 24
+shadow_color = Color(0, 0, 0, 0.298039)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2fret"]
+font = ExtResource("4_8qc4v")
+font_size = 96
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 24
+shadow_color = Color(0, 0, 0, 0.298039)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tfnqp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_byopg"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="UpperGUI" type="Control"]
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+script = ExtResource("1_5u2vo")
+
+[node name="RightContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -42.0
+offset_right = 270.0
+offset_bottom = 42.0
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="RightContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+
+[node name="ScoreLabel" type="Label" parent="RightContainer/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0000"
+label_settings = SubResource("LabelSettings_jpamh")
+
+[node name="ScorePlusLabel" type="Label" parent="RightContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+text = "-20"
+label_settings = SubResource("LabelSettings_68fg2")
+
+[node name="LeftContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="LeftContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_right = 12
+
+[node name="GameTimer" type="Timer" parent="LeftContainer/MarginContainer"]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="TimerLabel" type="Label" parent="LeftContainer/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+text = "00:00.0"
+label_settings = SubResource("LabelSettings_2fret")
+
+[node name="CenterContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -75.0
+offset_right = 50.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="PauseButton" type="Button" parent="CenterContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 150)
+layout_mode = 2
+theme_override_colors/font_disabled_color = Color(0.87451, 0.87451, 0.87451, 1)
+theme_override_fonts/font = ExtResource("4_8qc4v")
+theme_override_font_sizes/font_size = 128
+theme_override_styles/focus = SubResource("StyleBoxEmpty_tfnqp")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_byopg")
+text = "II"
+icon_alignment = 1
+
+[node name="PointIncreaseAudio" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("3_es7o5")
+
+[node name="PointDecreaseAudio" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("4_c6i1t")
+
+[connection signal="timeout" from="LeftContainer/MarginContainer/GameTimer" to="." method="_on_game_timer_timeout"]
+[connection signal="pressed" from="CenterContainer/PauseButton" to="." method="_on_pause_button_pressed"]

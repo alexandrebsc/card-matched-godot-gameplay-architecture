@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3 uid="uid://3p1ggcdwmo1b"]
+
+[ext_resource type="Script" path="res://scenes/screens/utils/ui/pop_up/utils/line_separator.gd" id="1_xddfn"]
+
+[node name="LineSeparator" type="MarginContainer"]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+script = ExtResource("1_xddfn")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Line2D" type="Line2D" parent="Control"]
+unique_name_in_owner = true
+position = Vector2(-535.5, 0)
+points = PackedVector2Array(0, 0, 1071, 0)
+width = 2.0
+default_color = Color(0.87451, 0.87451, 0.87451, 1)
+
+[connection signal="configuration_updated" from="." to="." method="_on_configuration_updated"]

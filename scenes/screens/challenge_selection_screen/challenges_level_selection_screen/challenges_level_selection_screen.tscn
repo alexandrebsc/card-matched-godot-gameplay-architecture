@@ -1,0 +1,134 @@
+[gd_scene load_steps=7 format=3 uid="uid://gh86gce5o1tc"]
+
+[ext_resource type="PackedScene" uid="uid://chjjx1pll7oqk" path="res://scenes/screens/screen.tscn" id="1_njud1"]
+[ext_resource type="Script" path="res://scenes/screens/challenge_selection_screen/challenges_level_selection_screen/challenges_level_selection_screen.gd" id="2_g4fir"]
+[ext_resource type="PackedScene" uid="uid://dj5b05s4ogxgv" path="res://scenes/screens/utils/ui/strip_background_label.tscn" id="3_i13m2"]
+[ext_resource type="PackedScene" uid="uid://7a2dqn2r7vm1" path="res://scenes/screens/challenge_selection_screen/utils/crown.tscn" id="4_8164y"]
+[ext_resource type="FontFile" uid="uid://dkp1d7bjl6rsi" path="res://assets/dyer_artsand_crafts_mono_space_numbers_and_inifinity.ttf" id="5_v2o3r"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n85pt"]
+
+[node name="ChallengesLevelSelectionScreen" instance=ExtResource("1_njud1")]
+script = ExtResource("2_g4fir")
+
+[node name="MarginContainer" type="MarginContainer" parent="." index="0"]
+layout_mode = 2
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" index="0"]
+layout_mode = 2
+
+[node name="LabelYourCrown" parent="MarginContainer/VBoxContainer" index="0" instance=ExtResource("3_i13m2")]
+custom_minimum_size = Vector2(0, 104)
+layout_mode = 2
+size_flags_vertical = 0
+text = "Your Crown"
+font_size = 96
+
+[node name="Crown" parent="MarginContainer/VBoxContainer" index="1" instance=ExtResource("4_8164y")]
+unique_name_in_owner = true
+layout_mode = 2
+crown_type = 2
+
+[node name="CenterButtons" type="VBoxContainer" parent="MarginContainer/VBoxContainer" index="2"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="NoviceButton" type="Button" parent="MarginContainer/VBoxContainer/CenterButtons" index="0"]
+unique_name_in_owner = true
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+theme_override_styles/focus = SubResource("StyleBoxEmpty_n85pt")
+disabled = true
+text = "novice"
+icon_alignment = 1
+
+[node name="ApprenticeButton" type="Button" parent="MarginContainer/VBoxContainer/CenterButtons" index="1"]
+unique_name_in_owner = true
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+theme_override_styles/focus = SubResource("StyleBoxEmpty_n85pt")
+disabled = true
+text = "Apprentice"
+icon_alignment = 1
+
+[node name="ExpertButton" type="Button" parent="MarginContainer/VBoxContainer/CenterButtons" index="2"]
+unique_name_in_owner = true
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+theme_override_styles/focus = SubResource("StyleBoxEmpty_n85pt")
+disabled = true
+text = "Expert"
+icon_alignment = 1
+
+[node name="MasterButton" type="Button" parent="MarginContainer/VBoxContainer/CenterButtons" index="3"]
+unique_name_in_owner = true
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+theme_override_styles/focus = SubResource("StyleBoxEmpty_n85pt")
+disabled = true
+text = "Master"
+icon_alignment = 1
+
+[node name="GrandmasterButton" type="Button" parent="MarginContainer/VBoxContainer/CenterButtons" index="4"]
+unique_name_in_owner = true
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+theme_override_styles/focus = SubResource("StyleBoxEmpty_n85pt")
+disabled = true
+text = "Grandmaster"
+icon_alignment = 1
+
+[node name="BottomPadding" type="MarginContainer" parent="MarginContainer/VBoxContainer/CenterButtons" index="5"]
+layout_mode = 2
+theme_override_constants/margin_bottom = 100
+
+[node name="LowerButtons" type="HBoxContainer" parent="MarginContainer/VBoxContainer" index="3"]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/LowerButtons" index="0"]
+z_index = 1
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("5_v2o3r")
+theme_override_font_sizes/font_size = 96
+text = "Back"
+icon_alignment = 1
+
+[node name="PlayNextButton" type="Button" parent="MarginContainer/VBoxContainer/LowerButtons" index="1"]
+unique_name_in_owner = true
+z_index = 1
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("5_v2o3r")
+theme_override_font_sizes/font_size = 96
+text = "Play Next"
+icon_alignment = 1
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterButtons/NoviceButton" to="." method="_on_novice_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterButtons/ApprenticeButton" to="." method="_on_apprentice_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterButtons/ExpertButton" to="." method="_on_expert_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterButtons/MasterButton" to="." method="_on_master_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterButtons/GrandmasterButton" to="." method="_on_grandmaster_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/LowerButtons/BackButton" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/LowerButtons/PlayNextButton" to="." method="_on_play_next_button_pressed"]

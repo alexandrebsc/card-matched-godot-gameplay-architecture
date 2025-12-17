@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://bseilgtkilq83"]
+
+[ext_resource type="PackedScene" uid="uid://bmfxeiij6dhnd" path="res://scenes/screens/utils/ui/pop_up/pop_up.tscn" id="1_v1weh"]
+[ext_resource type="Script" path="res://scenes/utils/utils/tutorial_pop_up.gd" id="2_n78yk"]
+
+[node name="TutorialPopUp" instance=ExtResource("1_v1weh")]
+script = ExtResource("2_n78yk")
+messages = ["test", "test"]

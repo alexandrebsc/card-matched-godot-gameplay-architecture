@@ -1,0 +1,126 @@
+[gd_scene load_steps=6 format=3 uid="uid://752xe1p08r6t"]
+
+[ext_resource type="PackedScene" uid="uid://chjjx1pll7oqk" path="res://scenes/screens/screen.tscn" id="1_y4yeb"]
+[ext_resource type="Script" path="res://scenes/screens/main_menu_screen/main_menu_screen.gd" id="2_27kmp"]
+[ext_resource type="PackedScene" uid="uid://vwiyyvuk3jix" path="res://scenes/screens/utils/flying_cards/flying_cards.tscn" id="3_41yvt"]
+[ext_resource type="PackedScene" uid="uid://b5dl0wfuwfreo" path="res://scenes/screens/main_menu_screen/utils/share_buttons_pop_up.tscn" id="4_g06c4"]
+[ext_resource type="PackedScene" uid="uid://bittaukm2cgeq" path="res://scenes/screens/main_menu_screen/utils/follow_buttons_pop_up.tscn" id="5_tuupd"]
+
+[node name="MainMenuScreen" instance=ExtResource("1_y4yeb")]
+script = ExtResource("2_27kmp")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." index="0"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="CenterContainer2" type="CenterContainer" parent="VBoxContainer" index="0"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FlyingCardsTop" parent="VBoxContainer/CenterContainer2" index="0" instance=ExtResource("3_41yvt")]
+layout_mode = 2
+scale_ratio = 2.5
+tween_speed = -20.0
+
+[node name="CustomMatch" type="Button" parent="VBoxContainer" index="1"]
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "Play"
+icon_alignment = 1
+
+[node name="Challenges" type="Button" parent="VBoxContainer" index="2"]
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "Challenges"
+icon_alignment = 1
+
+[node name="Wiki" type="Button" parent="VBoxContainer" index="3"]
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "Wiki"
+icon_alignment = 1
+
+[node name="Settings" type="Button" parent="VBoxContainer" index="4"]
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "Settings"
+icon_alignment = 1
+
+[node name="Share" type="Button" parent="VBoxContainer" index="5"]
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "Share"
+icon_alignment = 1
+
+[node name="Rate" type="Button" parent="VBoxContainer" index="6"]
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "Rate"
+icon_alignment = 1
+
+[node name="Donate" type="Button" parent="VBoxContainer" index="7"]
+unique_name_in_owner = true
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "   Donate ♡"
+icon_alignment = 1
+
+[node name="Follow" type="Button" parent="VBoxContainer" index="8"]
+unique_name_in_owner = true
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "   Follow ♡"
+icon_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer" index="9"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FlyingCardsBottom" parent="VBoxContainer/CenterContainer" index="0" instance=ExtResource("3_41yvt")]
+layout_mode = 2
+scale_ratio = 2.5
+
+[node name="ShareButtonsPopUp" parent="." index="1" instance=ExtResource("4_g06c4")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="FollowButtonsPopUp" parent="." index="2" instance=ExtResource("5_tuupd")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[connection signal="pressed" from="VBoxContainer/CustomMatch" to="." method="_on_custom_match_pressed"]
+[connection signal="pressed" from="VBoxContainer/Challenges" to="." method="_on_challenges_pressed"]
+[connection signal="pressed" from="VBoxContainer/Wiki" to="." method="_on_wiki_pressed"]
+[connection signal="pressed" from="VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="VBoxContainer/Share" to="." method="_on_share_pressed"]
+[connection signal="pressed" from="VBoxContainer/Rate" to="." method="_on_rate_pressed"]
+[connection signal="pressed" from="VBoxContainer/Donate" to="." method="_on_donate_pressed"]
+[connection signal="pressed" from="VBoxContainer/Follow" to="." method="_on_follow_pressed"]

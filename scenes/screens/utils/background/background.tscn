@@ -1,0 +1,98 @@
+[gd_scene load_steps=8 format=3 uid="uid://dtjdnfmhq6k4w"]
+
+[ext_resource type="Script" path="res://scenes/screens/utils/background/background.gd" id="1_hvaj2"]
+[ext_resource type="Texture2D" uid="uid://d2e0yjx60fnjo" path="res://scenes/screens/utils/background/assets/wood_lines_background.png" id="2_wtdf8"]
+[ext_resource type="Texture2D" uid="uid://bewungd7negt4" path="res://scenes/screens/utils/background/assets/light_2.png" id="3_2kusj"]
+[ext_resource type="Texture2D" uid="uid://b05rfrk3lvl0y" path="res://scenes/screens/utils/background/assets/light_1.png" id="4_djhkg"]
+
+[sub_resource type="Animation" id="Animation_5ot3a"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Effect1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Effect2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_2e7ts"]
+resource_name = "move_effect_1"
+length = 600.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Effect1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 600),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 1280)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Effect2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 300, 600),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 1280), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_u4xyq"]
+_data = {
+"RESET": SubResource("Animation_5ot3a"),
+"move_effect_1": SubResource("Animation_2e7ts")
+}
+
+[node name="Background" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hvaj2")
+
+[node name="Background" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+light_mask = 0
+texture_repeat = 2
+texture = ExtResource("2_wtdf8")
+
+[node name="Effect2" type="Sprite2D" parent="." groups=["effects_sprite"]]
+light_mask = 0
+texture = ExtResource("3_2kusj")
+
+[node name="Effect1" type="Sprite2D" parent="." groups=["effects_sprite"]]
+light_mask = 0
+texture = ExtResource("4_djhkg")
+
+[node name="EffectsAnimation" type="AnimationPlayer" parent="."]
+unique_name_in_owner = true
+libraries = {
+"": SubResource("AnimationLibrary_u4xyq")
+}
+autoplay = "move_effect_1"

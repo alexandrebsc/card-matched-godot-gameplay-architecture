@@ -1,0 +1,117 @@
+[gd_scene load_steps=6 format=3 uid="uid://bmfxeiij6dhnd"]
+
+[ext_resource type="PackedScene" uid="uid://dj5b05s4ogxgv" path="res://scenes/screens/utils/ui/strip_background_label.tscn" id="1_d7wef"]
+[ext_resource type="Script" path="res://scenes/screens/utils/ui/pop_up/pop_up.gd" id="1_x6e5x"]
+[ext_resource type="PackedScene" uid="uid://donm1c250bkel" path="res://scenes/screens/utils/ui/pop_up/utils/pop_up_label.tscn" id="2_jtwx5"]
+[ext_resource type="FontFile" uid="uid://dkp1d7bjl6rsi" path="res://assets/dyer_artsand_crafts_mono_space_numbers_and_inifinity.ttf" id="2_klr1r"]
+[ext_resource type="PackedScene" uid="uid://3p1ggcdwmo1b" path="res://scenes/screens/utils/ui/pop_up/utils/line_separator.tscn" id="3_ccaj1"]
+
+[node name="PopUp" type="Control"]
+z_index = 10
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_x6e5x")
+message_label_scene = ExtResource("2_jtwx5")
+line_separator_scene = ExtResource("3_ccaj1")
+title = "title"
+messages = PackedStringArray("message 1", "message 2")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+modulate = Color(0, 0, 0, 0.3)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -150.5
+offset_bottom = 150.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control"]
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.14902, 0.14902, 0.14902, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control"]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Title" parent="Control/VBoxContainer" instance=ExtResource("1_d7wef")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+alllow_auto_custom_minimum_size = true
+background_color = 0
+text = "title"
+
+[node name="LabelPadding" type="MarginContainer" parent="Control/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_bottom = 36
+
+[node name="Messages" type="VBoxContainer" parent="Control/VBoxContainer/LabelPadding"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PaddingButtons" type="MarginContainer" parent="Control/VBoxContainer"]
+layout_mode = 2
+
+[node name="LowerButtons" type="HBoxContainer" parent="Control/VBoxContainer/PaddingButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="Ok" type="Button" parent="Control/VBoxContainer/PaddingButtons/LowerButtons"]
+unique_name_in_owner = true
+z_index = 1
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_klr1r")
+theme_override_font_sizes/font_size = 70
+text = "Ok"
+icon_alignment = 1
+
+[node name="No" type="Button" parent="Control/VBoxContainer/PaddingButtons/LowerButtons"]
+unique_name_in_owner = true
+visible = false
+z_index = 1
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_klr1r")
+theme_override_font_sizes/font_size = 70
+text = "No
+"
+icon_alignment = 1
+
+[node name="Yes" type="Button" parent="Control/VBoxContainer/PaddingButtons/LowerButtons"]
+unique_name_in_owner = true
+visible = false
+z_index = 1
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_klr1r")
+theme_override_font_sizes/font_size = 70
+text = "Yes
+"
+icon_alignment = 1
+
+[connection signal="configuration_updated" from="." to="." method="_on_configuration_updated"]
+[connection signal="pressed" from="Control/VBoxContainer/PaddingButtons/LowerButtons/Ok" to="." method="_on_ok_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/PaddingButtons/LowerButtons/No" to="." method="_on_no_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/PaddingButtons/LowerButtons/Yes" to="." method="_on_yes_pressed"]

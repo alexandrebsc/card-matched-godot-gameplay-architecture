@@ -1,0 +1,144 @@
+[gd_scene load_steps=7 format=3 uid="uid://dpid13wkurkr6"]
+
+[ext_resource type="PackedScene" uid="uid://chjjx1pll7oqk" path="res://scenes/screens/screen.tscn" id="1_w8g21"]
+[ext_resource type="Script" path="res://scenes/screens/challenge_selection_screen/challenge_gameplay_selection_screen/challenge_gameplay_selection_screen.gd" id="2_b0p5o"]
+[ext_resource type="PackedScene" uid="uid://dj5b05s4ogxgv" path="res://scenes/screens/utils/ui/strip_background_label.tscn" id="3_06iwu"]
+[ext_resource type="PackedScene" uid="uid://7a2dqn2r7vm1" path="res://scenes/screens/challenge_selection_screen/utils/crown.tscn" id="4_7g5fa"]
+[ext_resource type="FontFile" uid="uid://dkp1d7bjl6rsi" path="res://assets/dyer_artsand_crafts_mono_space_numbers_and_inifinity.ttf" id="5_mi7id"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_im5bs"]
+
+[node name="ChallengeGamepalySelectionScreen" instance=ExtResource("1_w8g21")]
+script = ExtResource("2_b0p5o")
+challenge_level = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." index="0"]
+layout_mode = 2
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" index="0"]
+layout_mode = 2
+
+[node name="ChallengeTypeStripeLabel" parent="MarginContainer/VBoxContainer" index="0" instance=ExtResource("3_06iwu")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 104)
+layout_mode = 2
+size_flags_vertical = 0
+text = "Apprentice"
+font_size = 96
+
+[node name="Crown" parent="MarginContainer/VBoxContainer" index="1" instance=ExtResource("4_7g5fa")]
+unique_name_in_owner = true
+layout_mode = 2
+crown_type = 2
+
+[node name="CenterButtons" type="VBoxContainer" parent="MarginContainer/VBoxContainer" index="2"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="ClassicRushButton" type="Button" parent="MarginContainer/VBoxContainer/CenterButtons" index="0"]
+unique_name_in_owner = true
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+theme_override_font_sizes/font_size = 70
+theme_override_styles/focus = SubResource("StyleBoxEmpty_im5bs")
+text = "Classic Rush"
+icon_alignment = 1
+
+[node name="TrapFieldButton" type="Button" parent="MarginContainer/VBoxContainer/CenterButtons" index="1"]
+unique_name_in_owner = true
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+theme_override_font_sizes/font_size = 70
+theme_override_styles/focus = SubResource("StyleBoxEmpty_im5bs")
+text = "Booby Trap Field"
+icon_alignment = 1
+
+[node name="EveryMoveCountsButton" type="Button" parent="MarginContainer/VBoxContainer/CenterButtons" index="2"]
+unique_name_in_owner = true
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+theme_override_font_sizes/font_size = 70
+theme_override_styles/focus = SubResource("StyleBoxEmpty_im5bs")
+text = "Every move counts"
+icon_alignment = 1
+
+[node name="ShuffleCaosButton" type="Button" parent="MarginContainer/VBoxContainer/CenterButtons" index="3"]
+unique_name_in_owner = true
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+theme_override_font_sizes/font_size = 70
+theme_override_styles/focus = SubResource("StyleBoxEmpty_im5bs")
+text = "Shuflle Caos"
+icon_alignment = 1
+
+[node name="RememberItAllButton" type="Button" parent="MarginContainer/VBoxContainer/CenterButtons" index="4"]
+unique_name_in_owner = true
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+theme_override_font_sizes/font_size = 70
+theme_override_styles/focus = SubResource("StyleBoxEmpty_im5bs")
+text = "Remember it all"
+icon_alignment = 1
+
+[node name="UltimateMatchButton" type="Button" parent="MarginContainer/VBoxContainer/CenterButtons" index="5"]
+unique_name_in_owner = true
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+theme_override_font_sizes/font_size = 70
+theme_override_styles/focus = SubResource("StyleBoxEmpty_im5bs")
+text = "Ultimate Match"
+icon_alignment = 1
+
+[node name="BottomPadding" type="MarginContainer" parent="MarginContainer/VBoxContainer/CenterButtons" index="6"]
+layout_mode = 2
+theme_override_constants/margin_bottom = 100
+
+[node name="LowerButtons" type="HBoxContainer" parent="MarginContainer/VBoxContainer" index="3"]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/LowerButtons" index="0"]
+z_index = 1
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("5_mi7id")
+theme_override_font_sizes/font_size = 96
+text = "Back"
+icon_alignment = 1
+
+[node name="PlayNextButton" type="Button" parent="MarginContainer/VBoxContainer/LowerButtons" index="1"]
+unique_name_in_owner = true
+z_index = 1
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("5_mi7id")
+theme_override_font_sizes/font_size = 96
+text = "Play Next"
+icon_alignment = 1
+
+[connection signal="configuration_updated" from="." to="." method="_on_configuration_updated"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterButtons/ClassicRushButton" to="." method="_on_classic_rush_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterButtons/TrapFieldButton" to="." method="_on_trap_field_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterButtons/EveryMoveCountsButton" to="." method="_on_every_move_counts_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterButtons/ShuffleCaosButton" to="." method="_on_shuffle_caos_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterButtons/RememberItAllButton" to="." method="_on_remember_it_all_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterButtons/UltimateMatchButton" to="." method="_on_ultimate_match_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/LowerButtons/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/LowerButtons/PlayNextButton" to="." method="_on_play_next_button_pressed"]

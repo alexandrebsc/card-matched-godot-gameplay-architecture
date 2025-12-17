@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://kfdgwep0p7ww"]
+
+[ext_resource type="PackedScene" uid="uid://cdr0k6u5j1oa7" path="res://scenes/screens/gameplay_screen/infinite/infinite_gameplay_screen.tscn" id="1_cjkip"]
+[ext_resource type="Script" path="res://scenes/screens/gameplay_screen/challenges/challenge_ultimate_match_gameplay_screen/challenge_ultimate_match_gameplay_screen.gd" id="2_cnmlm"]
+
+[node name="ChallengeUltimateMatchGameplayScreen" instance=ExtResource("1_cjkip")]
+script = ExtResource("2_cnmlm")

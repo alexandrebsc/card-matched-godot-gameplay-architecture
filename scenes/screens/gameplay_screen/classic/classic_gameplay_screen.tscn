@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://bew4ygvjnhlve"]
+
+[ext_resource type="PackedScene" uid="uid://brioc5kp7gv7b" path="res://scenes/screens/gameplay_screen/gameplay_screen.tscn" id="1_7gekl"]
+[ext_resource type="Script" path="res://scenes/screens/gameplay_screen/classic/classic_gameplay_screen.gd" id="2_ljhub"]
+
+[node name="ClassicGameplayScreen" instance=ExtResource("1_7gekl")]
+script = ExtResource("2_ljhub")
+challenge_config_dict = {}
+score_goal = -1

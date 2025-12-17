@@ -1,0 +1,130 @@
+[gd_scene load_steps=9 format=3 uid="uid://dor8ye4digbp"]
+
+[ext_resource type="PackedScene" uid="uid://chjjx1pll7oqk" path="res://scenes/screens/screen.tscn" id="1_lsqc1"]
+[ext_resource type="FontFile" uid="uid://dkp1d7bjl6rsi" path="res://assets/dyer_artsand_crafts_mono_space_numbers_and_inifinity.ttf" id="2_ct6uh"]
+[ext_resource type="Script" path="res://scenes/screens/custom_match_screen/custom_match_screen.gd" id="2_i3xqi"]
+[ext_resource type="PackedScene" uid="uid://dj5b05s4ogxgv" path="res://scenes/screens/utils/ui/strip_background_label.tscn" id="3_txv2a"]
+[ext_resource type="PackedScene" uid="uid://h5qsvjdndm0d" path="res://scenes/screens/utils/ui/number_selector.tscn" id="6_wbfas"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m2uxk"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_ngul8"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_38rfv"]
+
+[node name="CustomMatchScreen" instance=ExtResource("1_lsqc1")]
+script = ExtResource("2_i3xqi")
+
+[node name="MarginContainer" type="MarginContainer" parent="." index="0"]
+texture_filter = 2
+layout_mode = 2
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" index="0"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ModeSelector" type="VBoxContainer" parent="MarginContainer/VBoxContainer" index="0"]
+layout_mode = 2
+
+[node name="Text" parent="MarginContainer/VBoxContainer/ModeSelector" index="0" instance=ExtResource("3_txv2a")]
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+alllow_auto_custom_minimum_size = true
+text = "Mode"
+
+[node name="GamesModes" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ModeSelector" index="1"]
+layout_mode = 2
+alignment = 1
+
+[node name="ClassicButton" type="Button" parent="MarginContainer/VBoxContainer/ModeSelector/GamesModes" index="0"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.8)
+z_index = 1
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_override_fonts/font = ExtResource("2_ct6uh")
+theme_override_font_sizes/font_size = 96
+theme_override_styles/focus = SubResource("StyleBoxEmpty_m2uxk")
+toggle_mode = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_ngul8")
+text = "Classic"
+icon_alignment = 1
+
+[node name="InfinitButton" type="Button" parent="MarginContainer/VBoxContainer/ModeSelector/GamesModes" index="1"]
+unique_name_in_owner = true
+z_index = 1
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_override_fonts/font = ExtResource("2_ct6uh")
+theme_override_font_sizes/font_size = 96
+theme_override_styles/focus = SubResource("StyleBoxEmpty_m2uxk")
+toggle_mode = true
+button_pressed = true
+action_mode = 0
+button_group = SubResource("ButtonGroup_38rfv")
+text = "Infinite"
+icon_alignment = 1
+
+[node name="Selectors" type="VBoxContainer" parent="MarginContainer/VBoxContainer" index="1"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="NumberOfCards" parent="MarginContainer/VBoxContainer/Selectors" index="0" instance=ExtResource("6_wbfas")]
+unique_name_in_owner = true
+layout_mode = 2
+header = "Number Of Cards"
+value_selected = 12
+allow_infinite = false
+max_value = 48
+min_value = 9
+
+[node name="Minutes" parent="MarginContainer/VBoxContainer/Selectors" index="1" instance=ExtResource("6_wbfas")]
+unique_name_in_owner = true
+layout_mode = 2
+header = "Minutes"
+value_selected = 3
+max_value = 30
+
+[node name="MaxMoves" parent="MarginContainer/VBoxContainer/Selectors" index="2" instance=ExtResource("6_wbfas")]
+unique_name_in_owner = true
+layout_mode = 2
+header = "Max Moves"
+is_infinite = true
+max_value = 999
+
+[node name="LowerButtons" type="HBoxContainer" parent="MarginContainer/VBoxContainer" index="2"]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer/LowerButtons" index="0"]
+z_index = 1
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_ct6uh")
+theme_override_font_sizes/font_size = 96
+text = "Back"
+icon_alignment = 1
+
+[node name="Play" type="Button" parent="MarginContainer/VBoxContainer/LowerButtons" index="1"]
+z_index = 1
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_ct6uh")
+theme_override_font_sizes/font_size = 96
+text = "Play"
+icon_alignment = 1
+
+[connection signal="toggled" from="MarginContainer/VBoxContainer/ModeSelector/GamesModes/ClassicButton" to="." method="_on_classic_button_toggled"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/ModeSelector/GamesModes/InfinitButton" to="." method="_on_infinit_button_toggled"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/LowerButtons/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/LowerButtons/Play" to="." method="_on_play_pressed"]

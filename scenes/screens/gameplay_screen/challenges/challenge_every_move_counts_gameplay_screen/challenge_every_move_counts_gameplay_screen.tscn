@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://dqxn3vp60uyr8"]
+
+[ext_resource type="PackedScene" uid="uid://cdr0k6u5j1oa7" path="res://scenes/screens/gameplay_screen/infinite/infinite_gameplay_screen.tscn" id="1_o3r5l"]
+[ext_resource type="Script" path="res://scenes/screens/gameplay_screen/challenges/challenge_every_move_counts_gameplay_screen/challenge_every_move_counts_gameplay_screen.gd" id="2_e5d36"]
+
+[node name="ChallengeEveryMoveCountsGameplayScreen" instance=ExtResource("1_o3r5l")]
+script = ExtResource("2_e5d36")

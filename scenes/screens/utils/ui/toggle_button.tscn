@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://rcx7vsbt5a04"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qo8pl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_anice"]
+bg_color = Color(0.396889, 0.396889, 0.396889, 0.8)
+
+[node name="ToggleSounds" type="Button"]
+unique_name_in_owner = true
+z_index = 1
+custom_minimum_size = Vector2(0, 100)
+size_flags_horizontal = 3
+theme_override_colors/font_pressed_color = Color(0.585062, 0.585062, 0.585062, 1)
+theme_override_font_sizes/font_size = 96
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qo8pl")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_anice")
+toggle_mode = true
+text = "text"
+icon_alignment = 1

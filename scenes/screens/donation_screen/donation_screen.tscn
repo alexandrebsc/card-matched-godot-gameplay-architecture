@@ -1,0 +1,121 @@
+[gd_scene load_steps=6 format=3 uid="uid://dde2038mrna4f"]
+
+[ext_resource type="PackedScene" uid="uid://chjjx1pll7oqk" path="res://scenes/screens/screen.tscn" id="1_7t5ox"]
+[ext_resource type="Script" path="res://scenes/screens/donation_screen/donation_screen.gd" id="2_y6st0"]
+[ext_resource type="PackedScene" uid="uid://vwiyyvuk3jix" path="res://scenes/screens/utils/flying_cards/flying_cards.tscn" id="3_i1c6f"]
+[ext_resource type="FontFile" uid="uid://dkp1d7bjl6rsi" path="res://assets/dyer_artsand_crafts_mono_space_numbers_and_inifinity.ttf" id="4_8c2px"]
+[ext_resource type="PackedScene" uid="uid://bmfxeiij6dhnd" path="res://scenes/screens/utils/ui/pop_up/pop_up.tscn" id="6_snbsn"]
+
+[node name="DonationScreen" instance=ExtResource("1_7t5ox")]
+script = ExtResource("2_y6st0")
+
+[node name="MarginContainer" type="MarginContainer" parent="." index="0"]
+layout_mode = 2
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" index="0"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="CenterContainer2" type="CenterContainer" parent="MarginContainer/VBoxContainer" index="0"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FlyingCardsTop" parent="MarginContainer/VBoxContainer/CenterContainer2" index="0" instance=ExtResource("3_i1c6f")]
+layout_mode = 2
+scale_ratio = 2.5
+tween_speed = -20.0
+
+[node name="PaypalButton" type="Button" parent="MarginContainer/VBoxContainer" index="1"]
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "PayPal
+"
+icon_alignment = 1
+
+[node name="CreditCardButton" type="Button" parent="MarginContainer/VBoxContainer" index="2"]
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "Credit Card"
+icon_alignment = 1
+
+[node name="DebitCardButton" type="Button" parent="MarginContainer/VBoxContainer" index="3"]
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "Debit Card"
+icon_alignment = 1
+
+[node name="PixButton" type="Button" parent="MarginContainer/VBoxContainer" index="4"]
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "PIX (Brazil)"
+icon_alignment = 1
+
+[node name="EthereumButton" type="Button" parent="MarginContainer/VBoxContainer" index="5"]
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "Ethereum"
+icon_alignment = 1
+
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer" index="6"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LowerButtons" type="HBoxContainer" parent="MarginContainer" index="1"]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="BackButton" type="Button" parent="MarginContainer/LowerButtons" index="0"]
+z_index = 1
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("4_8c2px")
+theme_override_font_sizes/font_size = 96
+text = "Back"
+icon_alignment = 1
+
+[node name="PopUps" type="Control" parent="." index="1"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PixPopUp" parent="PopUps" index="0" instance=ExtResource("6_snbsn")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+title = "PIX Key"
+messages = PackedStringArray("Copied to the clipboard", "a09e2b6f-bc33-4df4-b5c2-b979556cbb39")
+
+[node name="EthereumPopUp" parent="PopUps" index="1" instance=ExtResource("6_snbsn")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+title = "Ethereum Address"
+messages = PackedStringArray("Copied to the clipboard", "0x58aC880C6896aE7e0fd43771011Ab9208C7EcD60")
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/PaypalButton" to="." method="_on_paypal_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CreditCardButton" to="." method="_on_credit_card_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/DebitCardButton" to="." method="_on_debit_card_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/PixButton" to="." method="_on_pix_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/EthereumButton" to="." method="_on_ethereum_button_pressed"]
+[connection signal="pressed" from="MarginContainer/LowerButtons/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="ok" from="PopUps/PixPopUp" to="." method="_on_pix_pop_up_ok"]
+[connection signal="ok" from="PopUps/EthereumPopUp" to="." method="_on_ethereum_pop_up_ok"]

@@ -1,0 +1,307 @@
+[gd_scene load_steps=13 format=3 uid="uid://cdwy6in8k7a7u"]
+
+[ext_resource type="PackedScene" uid="uid://chjjx1pll7oqk" path="res://scenes/screens/screen.tscn" id="1_vqcs7"]
+[ext_resource type="Script" path="res://scenes/screens/points_screen/points_screen.gd" id="2_6j8hy"]
+[ext_resource type="PackedScene" uid="uid://bl3qjd7hm6c37" path="res://scenes/screens/utils/card_sprite.tscn" id="3_4qipt"]
+[ext_resource type="FontFile" uid="uid://dkp1d7bjl6rsi" path="res://assets/dyer_artsand_crafts_mono_space_numbers_and_inifinity.ttf" id="3_nacau"]
+[ext_resource type="PackedScene" uid="uid://dj5b05s4ogxgv" path="res://scenes/screens/utils/ui/strip_background_label.tscn" id="6_iv4sr"]
+[ext_resource type="AudioStream" uid="uid://5b7mujl5xdpb" path="res://assets/audio/point_increase.wav" id="6_kvcmh"]
+[ext_resource type="AudioStream" uid="uid://vbwu46p8jf0i" path="res://assets/audio/new_highest.wav" id="7_gk7xr"]
+[ext_resource type="AudioStream" uid="uid://dvjvar0qhagi6" path="res://assets/audio/points_tick.wav" id="7_umn50"]
+
+[sub_resource type="Animation" id="Animation_d3wg3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/VBoxContainer/HighestScoreValue:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer/VBoxContainer/ScoreValue:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_m3hx1"]
+resource_name = "blink_highest_score"
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/VBoxContainer/HighestScoreValue:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.8)]
+}
+
+[sub_resource type="Animation" id="Animation_qb3kc"]
+resource_name = "blink_score"
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/VBoxContainer/ScoreValue:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.8)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fjjw1"]
+_data = {
+"RESET": SubResource("Animation_d3wg3"),
+"blink_highest_score": SubResource("Animation_m3hx1"),
+"blink_score": SubResource("Animation_qb3kc")
+}
+
+[node name="PointsScreen" instance=ExtResource("1_vqcs7")]
+script = ExtResource("2_6j8hy")
+card_sprite_scene = ExtResource("3_4qipt")
+game_mode = 0
+base_score = 0
+moves_made = 0
+time_used_in_seconds = 0
+frames_of_all_matched_cards = PackedInt32Array()
+gameplay_configuration = {
+"board_number_of_cards": 32,
+"game_mode": 0,
+"is_challenge_gameplay": false
+}
+
+[node name="MarginContainer" type="MarginContainer" parent="." index="0"]
+layout_mode = 2
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" index="0"]
+layout_mode = 2
+
+[node name="ScoreText" parent="MarginContainer/VBoxContainer" index="0" instance=ExtResource("6_iv4sr")]
+custom_minimum_size = Vector2(0, 104)
+layout_mode = 2
+text = "Score"
+font_size = 96
+
+[node name="ModeLabelMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ScoreText" index="2"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_right = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 450
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ScoreText/ModeLabelMarginContainer" index="0"]
+layout_mode = 2
+theme_override_constants/margin_bottom = 8
+
+[node name="ScoreModeLabel" type="Label" parent="MarginContainer/VBoxContainer/ScoreText/ModeLabelMarginContainer/MarginContainer" index="0"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 35
+text = "Challenge"
+
+[node name="ScoreValue" parent="MarginContainer/VBoxContainer" index="1" instance=ExtResource("6_iv4sr")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+background_color = 0
+text = "0"
+font_size = 192
+
+[node name="HighestScoreValue" parent="MarginContainer/VBoxContainer" index="2" instance=ExtResource("6_iv4sr")]
+unique_name_in_owner = true
+layout_mode = 2
+background_color = 0
+text = "Highest: 0"
+
+[node name="ScorePadding" type="MarginContainer" parent="MarginContainer/VBoxContainer" index="3"]
+layout_mode = 2
+theme_override_constants/margin_bottom = 12
+
+[node name="BonusText" parent="MarginContainer/VBoxContainer" index="4" instance=ExtResource("6_iv4sr")]
+layout_mode = 2
+text = "Bonus"
+
+[node name="TimeRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer" index="5"]
+layout_mode = 2
+
+[node name="TimeText" parent="MarginContainer/VBoxContainer/TimeRow" index="0" instance=ExtResource("6_iv4sr")]
+layout_mode = 2
+size_flags_horizontal = 3
+background_color = 0
+text = "Time"
+
+[node name="TimeValue" parent="MarginContainer/VBoxContainer/TimeRow" index="1" instance=ExtResource("6_iv4sr")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+background_color = 0
+text = "00:00"
+
+[node name="TimeBonus" parent="MarginContainer/VBoxContainer/TimeRow" index="2" instance=ExtResource("6_iv4sr")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+background_color = 0
+text = "-"
+
+[node name="MovesRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer" index="6"]
+layout_mode = 2
+
+[node name="MovesText" parent="MarginContainer/VBoxContainer/MovesRow" index="0" instance=ExtResource("6_iv4sr")]
+layout_mode = 2
+size_flags_horizontal = 3
+background_color = 0
+text = "Moves"
+
+[node name="MovesValue" parent="MarginContainer/VBoxContainer/MovesRow" index="1" instance=ExtResource("6_iv4sr")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+background_color = 0
+text = "0"
+
+[node name="MovesBonus" parent="MarginContainer/VBoxContainer/MovesRow" index="2" instance=ExtResource("6_iv4sr")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+background_color = 0
+text = "-"
+
+[node name="CardsRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer" index="7"]
+layout_mode = 2
+
+[node name="CardsText" parent="MarginContainer/VBoxContainer/CardsRow" index="0" instance=ExtResource("6_iv4sr")]
+layout_mode = 2
+size_flags_horizontal = 3
+background_color = 0
+text = "Cards"
+
+[node name="CardsValue" parent="MarginContainer/VBoxContainer/CardsRow" index="1" instance=ExtResource("6_iv4sr")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+background_color = 0
+text = "0"
+
+[node name="CardsBonus" parent="MarginContainer/VBoxContainer/CardsRow" index="2" instance=ExtResource("6_iv4sr")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+background_color = 0
+text = "-"
+
+[node name="MatchedCardsPadding" type="MarginContainer" parent="MarginContainer/VBoxContainer" index="8"]
+layout_mode = 2
+theme_override_constants/margin_top = 12
+
+[node name="MatchedCardsMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" index="9"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FlowContainer" type="FlowContainer" parent="MarginContainer/VBoxContainer/MatchedCardsMarginContainer" index="0"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+alignment = 1
+
+[node name="LowerButtons" type="HBoxContainer" parent="MarginContainer/VBoxContainer" index="10"]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="Exit" type="Button" parent="MarginContainer/VBoxContainer/LowerButtons" index="0"]
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_nacau")
+theme_override_font_sizes/font_size = 96
+text = "exit"
+icon_alignment = 1
+
+[node name="PlayAgain" type="Button" parent="MarginContainer/VBoxContainer/LowerButtons" index="1"]
+unique_name_in_owner = true
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_nacau")
+theme_override_font_sizes/font_size = 96
+text = " Play Again "
+icon_alignment = 1
+
+[node name="Next" type="Button" parent="MarginContainer/VBoxContainer/LowerButtons" index="2"]
+unique_name_in_owner = true
+visible = false
+z_index = 1
+texture_filter = 2
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_nacau")
+theme_override_font_sizes/font_size = 96
+text = "Next"
+icon_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1"]
+unique_name_in_owner = true
+libraries = {
+"": SubResource("AnimationLibrary_fjjw1")
+}
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." index="2"]
+unique_name_in_owner = true
+libraries = {
+"": SubResource("AnimationLibrary_fjjw1")
+}
+
+[node name="Audio" type="Node" parent="." index="3"]
+
+[node name="PointIncreaseAudio" type="AudioStreamPlayer" parent="Audio" index="0"]
+unique_name_in_owner = true
+stream = ExtResource("6_kvcmh")
+
+[node name="PointTickAudio" type="AudioStreamPlayer" parent="Audio" index="1"]
+unique_name_in_owner = true
+stream = ExtResource("7_umn50")
+
+[node name="NewHighestAudio" type="AudioStreamPlayer" parent="Audio" index="2"]
+unique_name_in_owner = true
+stream = ExtResource("7_gk7xr")
+
+[connection signal="configuration_updated" from="." to="." method="_on_configuration_updated"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/LowerButtons/Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/LowerButtons/PlayAgain" to="." method="_on_play_again_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/LowerButtons/Next" to="." method="_on_next_pressed"]

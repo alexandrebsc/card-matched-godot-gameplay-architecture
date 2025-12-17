@@ -1,0 +1,85 @@
+[gd_scene load_steps=5 format=3 uid="uid://h5qsvjdndm0d"]
+
+[ext_resource type="Script" path="res://scenes/screens/utils/ui/number_selector.gd" id="1_cn8gi"]
+[ext_resource type="PackedScene" uid="uid://dj5b05s4ogxgv" path="res://scenes/screens/utils/ui/strip_background_label.tscn" id="2_g86rr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yrpgd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rddtk"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="NumberSelector" type="MarginContainer"]
+texture_filter = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cn8gi")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Header" parent="VBoxContainer" instance=ExtResource("2_g86rr")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+alllow_auto_custom_minimum_size = true
+text = "Header"
+
+[node name="NumberSelector" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="minus" type="Button" parent="VBoxContainer/NumberSelector"]
+z_index = 1
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 96
+theme_override_styles/focus = SubResource("StyleBoxEmpty_yrpgd")
+action_mode = 0
+text = "-
+"
+icon_alignment = 1
+
+[node name="Number" type="Button" parent="VBoxContainer/NumberSelector"]
+unique_name_in_owner = true
+z_index = 1
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_disabled_color = Color(0.87451, 0.87451, 0.87451, 1)
+theme_override_font_sizes/font_size = 96
+theme_override_styles/focus = SubResource("StyleBoxEmpty_yrpgd")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_rddtk")
+action_mode = 0
+text = "50"
+icon_alignment = 1
+
+[node name="plus" type="Button" parent="VBoxContainer/NumberSelector"]
+z_index = 1
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 96
+theme_override_styles/focus = SubResource("StyleBoxEmpty_yrpgd")
+action_mode = 0
+text = "+
+"
+icon_alignment = 1
+
+[connection signal="configuration_updated" from="." to="." method="_on_configuration_updated"]
+[connection signal="pressed" from="VBoxContainer/NumberSelector/minus" to="." method="_on_minus_pressed"]
+[connection signal="pressed" from="VBoxContainer/NumberSelector/Number" to="." method="_on_number_pressed"]
+[connection signal="pressed" from="VBoxContainer/NumberSelector/plus" to="." method="_on_plus_pressed"]
