@@ -184,6 +184,11 @@ Tutorial constants and save data ensure onboarding is shown only when needed.
 - Explicit state machine
 - Performance profiling
 
+## 📄 License
+
+This project is licensed under the **MIT License**.  
+Feel free to explore, modify, and learn from it.
+
 ## 👤 Author
 
 Developed by Alexandre as a demonstration of software architecture, component design, and complexity management in an interactive system.
